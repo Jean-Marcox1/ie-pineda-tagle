@@ -677,18 +677,35 @@
           return;
         }
 
-        if (!datos.asegurado) {
-          /* DNI no figura en SIS */
-          res.innerHTML =
-            '<div class="seg-result-card seg-error">' +
-              '<div class="seg-badge">✕ No asegurado SIS</div>' +
-              '<div class="seg-res-detail">' + (datos.mensaje || 'El DNI ' + dni + ' no figura como asegurado activo en el SIS.') + '</div>' +
-              '<div class="seg-portal-link">' +
-                '<span>Confirmar en portal oficial</span>' +
-                '<a class="sis-link" href="https://app.sis.gob.pe" target="_blank">Consultar portal SIS →</a>' +
-              '</div>' +
-            '</div>';
-          return;
+        if (datos.modo === 'redireccion' || datos.asegurado === null) {
+  /* Modo redirección — Render Free no permite conexión saliente */
+  res.innerHTML =
+    '<div class="seg-result-card success-sis">' +
+      '<div class="seg-badge">🔗 Consultar SIS</div>' +
+      '<div class="seg-res-detail">' +
+        'Para verificar el seguro SIS del DNI <span>' + dni + '</span>, ' +
+        'ingrésalo directamente en el portal oficial del SIS.' +
+      '</div>' +
+      '<div class="seg-portal-link">' +
+        '<span>Portal oficial · Ingresa el DNI manualmente</span>' +
+        '<a class="sis-link" href="' + datos.portal_url + '" target="_blank">Ir al portal SIS →</a>' +
+      '</div>' +
+    '</div>';
+  return;
+}
+
+if (!datos.asegurado) {
+  res.innerHTML =
+    '<div class="seg-result-card seg-error">' +
+      '<div class="seg-badge">✕ No asegurado SIS</div>' +
+      '<div class="seg-res-detail">' + (datos.mensaje || 'El DNI ' + dni + ' no figura como asegurado activo en el SIS.') + '</div>' +
+      '<div class="seg-portal-link">' +
+        '<span>Confirmar en portal oficial</span>' +
+        '<a class="sis-link" href="https://app.sis.gob.pe" target="_blank">Consultar portal SIS →</a>' +
+      '</div>' +
+    '</div>';
+  return;
+}
         }
 
         /* ✅ Asegurado SIS encontrado */
