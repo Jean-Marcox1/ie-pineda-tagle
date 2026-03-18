@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: ie-pineda-tagle
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 80

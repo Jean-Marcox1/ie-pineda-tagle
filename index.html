@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I.E. Victor Armando Pineda Tagle — Consulta Estudiantil</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul:#1a3a6b; --azul-medio:#1e4fa0; --azul-claro:#256ad1;
+    --rojo:#c0202c; --rojo-claro:#e02030; --amarillo:#f5c800;
+    --negro:#0f0f0f; --negro-suave:#1c1c1c; --blanco:#ffffff;
+    --gris-bg:#f0f2f8; --gris-borde:#d0d6e8; --texto:#1c1c2e;
+    --texto-suave:#5a6480;
+    --sis:#0077c8; --esalud:#00843d;
+    --sombra:0 1px 3px rgba(26,58,107,0.08),0 8px 32px rgba(26,58,107,0.10);
+    --sombra-lg:0 4px 8px rgba(26,58,107,0.08),0 24px 64px rgba(26,58,107,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%}
+  body{background:var(--gris-bg);color:var(--texto);font-family:'DM Sans',sans-serif;min-height:100vh;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+  .topbar{display:flex;height:4px;position:sticky;top:0;z-index:100}
+  .topbar div{flex:1}
+  .topbar .t1{background:var(--azul)}
+  .topbar .t2{background:var(--rojo)}
+  .topbar .t3{background:var(--amarillo)}
+
+  .site-header{background:var(--azul);position:relative;overflow:hidden}
+  .site-header::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;border:60px solid rgba(255,255,255,0.03);border-radius:50%;pointer-events:none}
+  .header-bg-line{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,200,0,0.3),transparent)}
+  .header-inner{max-width:1100px;margin:0 auto;padding:24px;display:flex;align-items:center;gap:24px;position:relative;z-index:1;flex-wrap:wrap}
+  .escudo{flex-shrink:0;width:80px;height:80px;background:var(--blanco);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(245,200,0,0.4),0 8px 32px rgba(0,0,0,0.3);position:relative;overflow:hidden}
+  .header-info{flex:1;min-width:0}
+  .header-eyebrow{font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--amarillo);margin-bottom:6px;opacity:.9}
+  .colegio-nombre{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.5vw,2.1rem);font-weight:700;color:var(--blanco);line-height:1.1;letter-spacing:-0.02em}
+  .header-divider{width:48px;height:2px;background:linear-gradient(90deg,var(--amarillo),transparent);margin:10px 0}
+  .colegio-datos{display:flex;flex-wrap:wrap;gap:14px}
+  .dato-item{font-size:11px;color:rgba(255,255,255,0.5);display:flex;align-items:center;gap:6px}
+  .dato-item .dot{width:4px;height:4px;background:var(--amarillo);border-radius:50%;opacity:.6;flex-shrink:0}
+  .dato-item strong{color:rgba(255,255,255,0.75);font-weight:500}
+  .header-sello{flex-shrink:0;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  .sello-year{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:rgba(255,255,255,0.06);line-height:1;letter-spacing:-4px}
+  .sello-label{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.25)}
+  .user-badge{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 14px;flex-shrink:0}
+  .user-badge-info{display:flex;flex-direction:column}
+  .user-badge-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--amarillo);opacity:.7;font-weight:600}
+  .user-badge-name{font-size:12px;font-weight:600;color:rgba(255,255,255,0.85);font-family:'DM Mono',monospace;letter-spacing:.5px}
+  .btn-logout{background:rgba(192,32,44,0.25);border:1px solid rgba(192,32,44,0.35);color:rgba(255,255,255,0.7);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+  .btn-logout:hover{background:var(--rojo);color:var(--blanco);border-color:var(--rojo)}
+
+  .band{background:var(--amarillo);padding:0 24px;display:flex;align-items:stretch;justify-content:space-between;flex-wrap:wrap}
+  .band-left{font-weight:700;font-size:10px;letter-spacing:3px;color:var(--negro);text-transform:uppercase;display:flex;align-items:center;gap:10px;padding:10px 0}
+  .band-left::before{content:'';width:18px;height:2px;background:var(--azul);opacity:.4;flex-shrink:0}
+  .band-right{font-size:11px;color:rgba(0,0,0,0.5);display:flex;align-items:center;gap:8px;padding:10px 0}
+  .band-sep{width:1px;height:14px;background:rgba(0,0,0,0.2)}
+  .nav-sec{background:var(--negro-suave);padding:0 24px;display:flex;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,0.04);scrollbar-width:none}
+  .nav-sec::-webkit-scrollbar{display:none}
+  .nav-item{font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);padding:14px 18px;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap}
+  .nav-item:hover{color:rgba(255,255,255,0.7)}
+  .nav-item.active{color:var(--amarillo);border-bottom-color:var(--amarillo)}
+
+  .main{max-width:1100px;margin:0 auto;padding:36px 24px 80px}
+  .breadcrumb{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--texto-suave);margin-bottom:28px;flex-wrap:wrap}
+  .breadcrumb a{color:var(--azul-claro);text-decoration:none}
+  .breadcrumb .sep{color:var(--gris-borde);font-size:14px}
+  .breadcrumb .current{color:var(--rojo);font-weight:600}
+  .section-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin-bottom:28px;animation:fadeUp 0.6s ease both}
+  .section-icon-wrap{width:52px;height:52px;background:var(--rojo);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 8px 24px rgba(192,32,44,0.3);flex-shrink:0}
+  .section-title h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:var(--azul);line-height:1.1;letter-spacing:-0.02em}
+  .section-title p{font-size:13px;color:var(--texto-suave);margin-top:4px}
+  .section-badge{background:var(--azul);color:var(--amarillo);font-size:10px;font-weight:600;letter-spacing:2px;padding:6px 14px;border-radius:4px;text-transform:uppercase;white-space:nowrap}
+
+  .search-tabs{display:flex;gap:0;margin-bottom:-1px;position:relative;z-index:1;flex-wrap:wrap}
+  .search-tab{display:flex;align-items:center;gap:8px;padding:12px 22px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:1px solid var(--gris-borde);border-bottom:none;border-radius:10px 10px 0 0;background:#e8eaf2;color:var(--texto-suave);transition:all 0.2s;user-select:none;white-space:nowrap}
+  .search-tab:hover{background:#dde0ef;color:var(--azul)}
+  .search-tab.active{background:var(--blanco);color:var(--azul);position:relative}
+  .search-tab.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--blanco)}
+  .search-tab.tab-seguro.active{color:#0077c8}
+  .tab-icon{font-size:14px}
+
+  .search-panel{background:var(--blanco);border-radius:0 16px 16px 16px;border:1px solid var(--gris-borde);box-shadow:var(--sombra);animation:fadeUp 0.6s 0.1s ease both;margin-bottom:28px;position:relative;overflow:hidden}
+  .search-panel::before{content:'';position:absolute;top:0;right:0;width:45%;height:100%;background-image:url('imagen-fondo.png');background-size:cover;background-position:center right;background-repeat:no-repeat;opacity:0.12;pointer-events:none;z-index:0;border-radius:0 12px 12px 0}
+  .panel-header{background:linear-gradient(135deg,var(--azul) 0%,var(--azul-medio) 100%);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:relative;z-index:2}
+  .panel-header.header-seguro{background:linear-gradient(135deg,#00558a 0%,#0077c8 100%)}
+  .panel-header-left{display:flex;align-items:center;gap:12px}
+  .panel-dots{display:flex;gap:5px}
+  .panel-dot{width:8px;height:8px;border-radius:50%}
+  .panel-dot:nth-child(1){background:var(--rojo)}
+  .panel-dot:nth-child(2){background:var(--amarillo)}
+  .panel-dot:nth-child(3){background:rgba(255,255,255,0.25)}
+  .panel-header h3{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--blanco);letter-spacing:.5px}
+  .panel-header-tag{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);background:rgba(255,255,255,0.07);padding:4px 10px;border-radius:4px}
+  .panel-body{padding:28px 24px 24px;position:relative;z-index:2}
+  .tab-pane{display:none}
+  .tab-pane.active{display:block}
+
+  .input-label{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--azul);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .input-label::after{content:'';flex:1;height:1px;background:var(--gris-borde)}
+  .input-row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+  .input-group{flex:1;min-width:200px}
+  .dni-field{display:flex;align-items:stretch;border:1.5px solid var(--gris-borde);border-radius:10px;overflow:hidden;transition:border-color 0.25s,box-shadow 0.25s;background:var(--blanco)}
+  .dni-field:focus-within{border-color:var(--azul-claro);box-shadow:0 0 0 4px rgba(45,111,207,0.1)}
+  .dni-prefix{background:var(--azul);color:var(--amarillo);font-family:'DM Mono',monospace;font-weight:500;font-size:11px;letter-spacing:2px;padding:0 18px;height:52px;display:flex;align-items:center;flex-shrink:0;user-select:none}
+  #dniInput{flex:1;border:none;outline:none;font-family:'DM Mono',monospace;font-size:22px;font-weight:400;letter-spacing:5px;color:var(--negro);padding:0 16px;height:52px;background:transparent;width:100%;min-width:0}
+  #dniInput::placeholder{color:#c8d0e0;letter-spacing:4px;font-size:20px}
+  #dniInput::-webkit-outer-spin-button,#dniInput::-webkit-inner-spin-button{-webkit-appearance:none}
+  #dniInput[type=number]{-moz-appearance:textfield}
+
+  .nombre-fields-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .nombre-field-wrap{display:flex;flex-direction:column;gap:6px}
+  .nombre-field-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--texto-suave)}
+  .nombre-input-box{display:flex;align-items:stretch;border:1.5px solid var(--gris-borde);border-radius:10px;overflow:hidden;transition:border-color 0.25s,box-shadow 0.25s;background:var(--blanco)}
+  .nombre-input-box:focus-within{border-color:var(--azul-claro);box-shadow:0 0 0 4px rgba(45,111,207,0.1)}
+  .nombre-prefix{background:var(--azul);color:var(--amarillo);font-family:'DM Mono',monospace;font-weight:500;font-size:10px;letter-spacing:1.5px;padding:0 14px;height:50px;display:flex;align-items:center;flex-shrink:0;user-select:none}
+  .nombre-input-box input{flex:1;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--negro);padding:0 14px;height:50px;background:transparent;width:100%;min-width:0;text-transform:uppercase}
+  .nombre-input-box input::placeholder{color:#c8d0e0;font-weight:400;text-transform:none;font-size:12px}
+  .nombre-search-row{display:flex;gap:14px;align-items:flex-end;margin-top:14px;flex-wrap:wrap}
+  .hint-text{font-size:11px;color:var(--texto-suave);margin-top:8px;display:flex;align-items:center;gap:6px}
+  .hint-text::before{content:'ℹ';font-size:12px;color:var(--azul-claro)}
+
+  .btn-buscar,.btn-buscar-nombre{background:var(--rojo);color:var(--blanco);border:none;font-family:'DM Sans',sans-serif;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;border-radius:10px;cursor:pointer;transition:all 0.2s;white-space:nowrap;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(192,32,44,0.3);flex-shrink:0}
+  .btn-buscar{padding:0 28px;height:52px}
+  .btn-buscar-nombre{padding:0 26px;height:50px}
+  .btn-buscar:hover,.btn-buscar-nombre:hover{background:var(--rojo-claro);transform:translateY(-2px)}
+  .btn-icon{font-size:16px}
+
+  .loading{display:none;align-items:center;gap:16px;padding:22px 24px;background:var(--blanco);border-radius:12px;border:1px solid var(--gris-borde);margin-bottom:20px;box-shadow:var(--sombra)}
+  .spinner-wrap{position:relative;width:28px;height:28px;flex-shrink:0}
+  .spinner{width:28px;height:28px;border:2.5px solid rgba(26,58,107,0.1);border-top-color:var(--azul);border-radius:50%;animation:spin 0.8s linear infinite}
+  .loading-info{flex:1;min-width:0}
+  .loading-title{font-size:13px;font-weight:600;color:var(--azul)}
+  .loading-sub{font-size:11px;color:var(--texto-suave);margin-top:2px}
+  .loading-bar{width:100%;height:2px;background:var(--gris-bg);border-radius:2px;margin-top:10px;overflow:hidden}
+  .loading-bar-fill{height:100%;background:linear-gradient(90deg,var(--azul),var(--azul-claro));border-radius:2px;animation:loadBar 1.5s ease-in-out infinite}
+  .error-box{display:none;padding:18px 22px;background:#fff5f6;border:1px solid rgba(192,32,44,0.15);border-left:4px solid var(--rojo);border-radius:0 12px 12px 0;margin-bottom:20px;animation:fadeUp 0.3s ease both}
+  .error-inner{display:flex;align-items:flex-start;gap:14px}
+  .error-icon-wrap{width:36px;height:36px;background:rgba(192,32,44,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .error-title{font-size:13px;font-weight:600;color:var(--rojo);margin-bottom:3px}
+  .error-sub{font-size:12px;color:#a0535a;line-height:1.4}
+
+  .resultados-lista{display:none;animation:fadeUp 0.4s ease both;margin-bottom:28px}
+  .resultados-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 2px;flex-wrap:wrap;gap:8px}
+  .resultados-titulo{font-size:12px;font-weight:600;color:var(--azul)}
+  .resultados-count{background:var(--azul);color:var(--amarillo);font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:1px}
+  .resultado-item{background:var(--blanco);border:1.5px solid var(--gris-borde);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.2s;margin-bottom:8px;box-shadow:var(--sombra)}
+  .resultado-item:hover{border-color:var(--azul-claro);box-shadow:0 4px 20px rgba(26,58,107,0.12);transform:translateY(-1px)}
+  .resultado-avatar{width:42px;height:42px;background:linear-gradient(135deg,var(--azul),var(--azul-medio));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .resultado-info{flex:1;min-width:0}
+  .resultado-nombre{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--negro);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .resultado-meta{display:flex;gap:12px;margin-top:3px;flex-wrap:wrap}
+  .resultado-meta span{font-size:11px;color:var(--texto-suave)}
+  .resultado-dni{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--azul);background:rgba(26,58,107,0.06);padding:2px 8px;border-radius:4px;letter-spacing:2px;flex-shrink:0}
+  .resultado-arrow{font-size:16px;color:var(--gris-borde);transition:color 0.2s,transform 0.2s;flex-shrink:0}
+  .resultado-item:hover .resultado-arrow{color:var(--azul-claro);transform:translateX(3px)}
+
+  .ficha{display:none;animation:fadeUp 0.6s ease both}
+  .ficha-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 2px;flex-wrap:wrap;gap:8px}
+  .ficha-id-wrap{display:flex;align-items:center;gap:10px}
+  .ficha-id-label{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--texto-suave);text-transform:uppercase}
+  .badge-id{background:var(--azul);color:var(--amarillo);font-family:'DM Mono',monospace;font-size:11px;font-weight:500;padding:4px 12px;border-radius:4px;letter-spacing:2px}
+  .ficha-ts{font-size:11px;color:var(--texto-suave);display:flex;align-items:center;gap:6px}
+  .ficha-ts::before{content:'●';color:#22c55e;font-size:8px;animation:pulseGreen 2s infinite}
+  .ficha-card{background:var(--blanco);border-radius:16px;border:1px solid var(--gris-borde);overflow:hidden;box-shadow:var(--sombra-lg)}
+  .ficha-top{background:linear-gradient(135deg,var(--azul) 0%,var(--azul-medio) 60%,var(--azul-claro) 100%);padding:28px;display:flex;align-items:flex-start;gap:20px;position:relative;overflow:hidden;flex-wrap:wrap}
+  .ficha-top::before{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border:50px solid rgba(255,255,255,0.04);border-radius:50%;pointer-events:none}
+  .ficha-top::after{content:'';position:absolute;left:0;bottom:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,200,0,0.3),transparent)}
+  .avatar{width:68px;height:68px;background:rgba(245,200,0,0.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;border:2px solid rgba(245,200,0,0.2);position:relative;z-index:1}
+  .ficha-info{position:relative;z-index:1;flex:1;min-width:0}
+  .ficha-eyebrow{font-size:10px;font-weight:600;letter-spacing:3px;color:var(--amarillo);text-transform:uppercase;opacity:.8;margin-bottom:6px}
+  .ficha-nombre{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;color:var(--blanco);line-height:1.15;letter-spacing:-0.01em}
+  .ficha-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .ficha-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:1.5px;padding:5px 12px;border-radius:5px;text-transform:uppercase}
+  .ficha-tag.grado{background:var(--amarillo);color:var(--negro)}
+  .ficha-tag.nivel{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.1)}
+  .ficha-stripe{height:3px;background:linear-gradient(90deg,var(--rojo) 0%,var(--rojo) 60%,var(--amarillo) 100%)}
+  .section-label{background:#f8f9fc;padding:12px 24px;font-size:10px;font-weight:600;letter-spacing:3px;color:var(--azul);text-transform:uppercase;border-bottom:1px solid var(--gris-borde);border-top:1px solid var(--gris-borde);display:flex;align-items:center;gap:10px}
+  .section-bullet{width:3px;height:14px;background:var(--rojo);border-radius:2px;flex-shrink:0}
+  .fields-grid{display:grid;grid-template-columns:1fr 1fr}
+  .field-item{padding:18px 24px;border-right:1px solid #f0f2f8;border-bottom:1px solid #f0f2f8;transition:background 0.15s;min-width:0}
+  .field-item:hover{background:#fafbfd}
+  .field-item:nth-child(2n){border-right:none}
+  .field-item.full{grid-column:1/-1;border-right:none}
+  .fl{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--texto-suave);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+  .fl-icon{opacity:.5;font-size:10px}
+  .fv{font-size:14px;color:var(--texto);font-weight:500;line-height:1.3;word-break:break-word}
+  .fv.dni-val{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;letter-spacing:3px;color:var(--azul)}
+  .fv.nombre-val{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--negro);letter-spacing:-0.01em}
+  .fv.tel-val{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:2px}
+
+  .seguro-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;margin-top:2px}
+  .seguro-badge.sis{background:#e0f2fe;color:#0369a1;border:1.5px solid #bae6fd}
+  .seguro-badge.essalud{background:#dcfce7;color:#15803d;border:1.5px solid #bbf7d0}
+  .seguro-badge.ninguno{background:#f1f5f9;color:#64748b;border:1.5px solid #e2e8f0}
+  .seguro-badge.pendiente{background:#fef9c3;color:#854d0e;border:1.5px solid #fde68a}
+
+  .ficha-footer{background:#f8f9fc;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--gris-borde)}
+  .estado-ok{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:#15803d}
+  .estado-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 3px rgba(34,197,94,0.2);animation:pulseGreen 2s infinite;flex-shrink:0}
+  .footer-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn-nueva{background:transparent;border:1.5px solid var(--gris-borde);color:var(--texto-suave);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+  .btn-nueva:hover{border-color:var(--azul);color:var(--azul)}
+  .btn-volver{background:rgba(26,58,107,0.06);border:1.5px solid rgba(26,58,107,0.15);color:var(--azul);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+  .btn-volver:hover{background:var(--azul);color:var(--blanco)}
+
+  /* VERIFICADOR SEGURO */
+  .seg-sub-tabs{display:flex;gap:10px;margin-bottom:20px}
+  .seg-sub-tab{flex:1;padding:10px 0;border:2px solid var(--gris-borde);border-radius:10px;background:transparent;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;color:var(--texto-suave);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:1px;text-transform:uppercase}
+  .seg-sub-tab .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.4;transition:opacity .2s}
+  .seg-sub-tab.sis-tab.active{border-color:var(--sis);color:var(--sis);background:#e8f3fc}
+  .seg-sub-tab.esalud-tab.active{border-color:var(--esalud);color:var(--esalud);background:#e6f5ee}
+  .seg-sub-tab.sis-tab.active .dot,.seg-sub-tab.esalud-tab.active .dot{opacity:1}
+  .seg-input-label{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--texto-suave);margin-bottom:10px}
+  .seg-input-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+  .seg-input-wrap{flex:1;min-width:180px}
+  .seg-field{display:flex;align-items:stretch;border:1.5px solid var(--gris-borde);border-radius:10px;overflow:hidden;transition:border-color .25s,box-shadow .25s;background:var(--blanco)}
+  .seg-field:focus-within.sis-focus{border-color:var(--sis);box-shadow:0 0 0 4px rgba(0,119,200,0.1)}
+  .seg-field:focus-within.esalud-focus{border-color:var(--esalud);box-shadow:0 0 0 4px rgba(0,132,61,0.1)}
+  .seg-prefix{font-family:'DM Mono',monospace;font-weight:500;font-size:11px;letter-spacing:2px;padding:0 16px;height:52px;display:flex;align-items:center;flex-shrink:0;user-select:none}
+  .seg-prefix.sis-pref{background:var(--sis);color:#fff}
+  .seg-prefix.esalud-pref{background:var(--esalud);color:#fff}
+  #segDniInput{flex:1;border:none;outline:none;font-family:'DM Mono',monospace;font-size:20px;font-weight:400;letter-spacing:5px;color:var(--negro);padding:0 16px;height:52px;background:transparent;width:100%;min-width:0}
+  #segDniInput::placeholder{color:#c8d0e0;letter-spacing:4px;font-size:18px}
+  #segDniInput::-webkit-outer-spin-button,#segDniInput::-webkit-inner-spin-button{-webkit-appearance:none}
+  #segDniInput[type=number]{-moz-appearance:textfield}
+  .btn-seg-buscar{color:#fff;border:none;font-family:'DM Sans',sans-serif;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:0 24px;height:52px;border-radius:10px;cursor:pointer;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .btn-seg-buscar.sis-btn{background:var(--sis);box-shadow:0 4px 16px rgba(0,119,200,0.3)}
+  .btn-seg-buscar.esalud-btn{background:var(--esalud);box-shadow:0 4px 16px rgba(0,132,61,0.3)}
+  .btn-seg-buscar:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .btn-seg-buscar:disabled{opacity:.6;cursor:not-allowed;transform:none}
+  .seg-spinner{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,0.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:4px}
+  #segResultado{margin-top:20px}
+  .seg-result-card{border-radius:12px;padding:18px 20px;animation:fadeUp .3s ease}
+  .seg-result-card.success-sis{background:#e8f3fc;border:1.5px solid #b3d6f5}
+  .seg-result-card.success-esalud{background:#e6f5ee;border:1.5px solid #9dd4b5}
+  .seg-result-card.seg-error{background:#fff2f2;border:1.5px solid #f5b3b3}
+  .seg-result-card.seg-warning{background:#fef9c3;border:1.5px solid #fde68a}
+  .seg-badge{display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:10px;color:#fff}
+  .success-sis .seg-badge{background:var(--sis)}
+  .success-esalud .seg-badge{background:var(--esalud)}
+  .seg-error .seg-badge{background:#d93025}
+  .seg-warning .seg-badge{background:#b45309}
+  .seg-res-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--texto);font-weight:700;margin-bottom:6px}
+  .seg-res-detail{font-size:12px;color:var(--texto-suave);line-height:1.7}
+  .seg-res-detail span{color:var(--texto);font-weight:500}
+  .seg-portal-link{margin-top:14px;padding:10px 14px;border-radius:8px;background:rgba(0,0,0,.03);font-size:12px;color:var(--texto-suave);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .seg-portal-link a{font-weight:600;text-decoration:none;white-space:nowrap}
+  .seg-portal-link a.sis-link{color:var(--sis)}
+  .seg-portal-link a.esalud-link{color:var(--esalud)}
+  .seg-nota{margin-top:18px;padding:12px 14px;border-radius:8px;background:#f0f6ff;border-left:3px solid var(--sis);font-size:11px;color:var(--texto-suave);line-height:1.6}
+  .seg-nota strong{color:var(--texto)}
+  .seg-nota code{background:rgba(0,0,0,.05);padding:1px 5px;border-radius:3px;font-size:10px}
+
+  .site-footer{background:var(--negro)}
+  .footer-top{max-width:1100px;margin:0 auto;padding:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-bottom:1px solid rgba(255,255,255,0.06)}
+  .footer-brand{display:flex;align-items:center;gap:14px}
+  .footer-logo{width:36px;height:36px;background:var(--azul);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .footer-brand-text{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:rgba(255,255,255,0.6);line-height:1.2}
+  .footer-flag{display:flex;gap:3px}
+  .ff{width:10px;height:10px;border-radius:2px}
+  .ff.a{background:var(--azul-claro)}.ff.r{background:var(--rojo)}.ff.y{background:var(--amarillo)}
+  .footer-bottom{padding:14px 24px;text-align:center}
+  .footer-text{font-size:10px;color:rgba(255,255,255,0.2);letter-spacing:2px;text-transform:uppercase}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulseGreen{0%,100%{opacity:1}50%{opacity:.4}}
+  @keyframes loadBar{0%{width:0%;transform:translateX(0)}50%{width:70%}100%{width:100%;transform:translateX(100%)}}
+
+  @media(max-width:860px){
+    .header-sello{display:none}
+    .section-head{grid-template-columns:auto 1fr}
+    .section-badge{display:none}
+    .fields-grid{grid-template-columns:1fr}
+    .field-item{border-right:none}
+    .field-item.full{grid-column:1}
+  }
+  @media(max-width:600px){
+    .nombre-fields-row{grid-template-columns:1fr}
+    .input-row,.nombre-search-row{flex-direction:column}
+    .btn-buscar,.btn-buscar-nombre,.btn-seg-buscar{width:100%;justify-content:center}
+    .ficha-top{flex-direction:column;padding:20px}
+    .band-right{display:none}
+    .escudo{width:50px;height:50px}
+    .colegio-nombre{font-size:1rem}
+    .header-inner{gap:10px;padding:12px}
+    .main{padding:16px 12px 60px}
+    .search-tab{padding:8px 12px;font-size:9px}
+    .panel-body{padding:18px 14px}
+    .seg-input-row{flex-direction:column}
+    .seg-sub-tabs{flex-direction:column;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
+
+<header class="site-header">
+  <div class="header-bg-line"></div>
+  <div class="header-inner">
+    <div class="escudo">
+      <img src="logo.png" alt="logo" style="width:64px;margin-top:12px;margin-left:1px" />
+    </div>
+    <div class="header-info">
+      <div class="header-eyebrow">Institución Educativa Pública · Lima, Perú</div>
+      <div class="colegio-nombre">Victor Armando<br>Pineda Tagle</div>
+      <div class="header-divider"></div>
+      <div class="colegio-datos">
+        <span class="dato-item"><span class="dot"></span><strong>(01) 345-6789</strong></span>
+        <span class="dato-item"><span class="dot"></span><strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="650c004b130c06110a17150c0b000104110402090025080c0b0001104b020a074b1500">[email&#160;protected]</a></strong></span>
+        <span class="dato-item"><span class="dot"></span><strong>Lima, Perú</strong></span>
+      </div>
+    </div>
+    <div class="header-sello">
+      <div class="sello-year">2026</div>
+      <div class="sello-label">Año escolar</div>
+    </div>
+    <div class="user-badge" id="userBadge" style="display:none">
+      <div class="user-badge-info">
+        <span class="user-badge-label">Sesión activa</span>
+        <span class="user-badge-name" id="userBadgeName">—</span>
+      </div>
+      <button class="btn-logout" id="btnLogout">Salir</button>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="band-left">Sistema de Gestión Estudiantil</div>
+  <div class="band-right">Año Académico 2026<div class="band-sep"></div>Nivel Primaria y Secundaria</div>
+</div>
+
+<nav class="nav-sec">
+  <div class="nav-item">Inicio</div>
+  <div class="nav-item">Matrícula</div>
+  <div class="nav-item active">Consulta de Alumnos</div>
+  <div class="nav-item">Notas</div>
+  <div class="nav-item">Asistencia</div>
+  <div class="nav-item">Reportes</div>
+</nav>
+
+<main class="main">
+  <div class="breadcrumb">
+    <a href="#">Inicio</a><span class="sep">›</span>
+    <a href="#">Estudiantes</a><span class="sep">›</span>
+    <span class="current">Consulta de Alumno</span>
+  </div>
+
+  <div class="section-head">
+    <div class="section-icon-wrap">🔍</div>
+    <div class="section-title">
+      <h2>Consulta de Alumno</h2>
+      <p>Busque al estudiante por DNI, por nombre o verifique su seguro de salud.</p>
+    </div>
+    <div class="section-badge">Módulo Activo</div>
+  </div>
+
+  <div class="search-tabs">
+    <div class="search-tab active" id="tabDni"><span class="tab-icon">🪪</span> Buscar por DNI</div>
+    <div class="search-tab" id="tabNombre"><span class="tab-icon">👤</span> Buscar por Nombre</div>
+    <div class="search-tab tab-seguro" id="tabSeguro"><span class="tab-icon">🏥</span> Verificar Seguro</div>
+  </div>
+
+  <div class="search-panel">
+    <div class="panel-header" id="panelHeader">
+      <div class="panel-header-left">
+        <div class="panel-dots">
+          <div class="panel-dot"></div><div class="panel-dot"></div><div class="panel-dot"></div>
+        </div>
+        <h3 id="panelTitle">Búsqueda por Documento de Identidad</h3>
+      </div>
+      <div class="panel-header-tag" id="panelTag">DNI · 8 dígitos</div>
+    </div>
+
+    <div class="panel-body">
+
+      <!-- PANE DNI -->
+      <div class="tab-pane active" id="paneDni">
+        <div class="input-label">Número de DNI del Estudiante</div>
+        <div class="input-row">
+          <div class="input-group">
+            <div class="dni-field">
+              <div class="dni-prefix">DNI</div>
+              <input type="number" id="dniInput" placeholder="00000000" autocomplete="off" />
+            </div>
+          </div>
+          <button class="btn-buscar" id="btnBuscarDni"><span class="btn-icon">🔍</span> Buscar</button>
+        </div>
+      </div>
+
+      <!-- PANE NOMBRE -->
+      <div class="tab-pane" id="paneNombre">
+        <div class="input-label">Nombre y Apellido del Estudiante</div>
+        <div class="nombre-fields-row">
+          <div class="nombre-field-wrap">
+            <div class="nombre-field-label">Apellidos</div>
+            <div class="nombre-input-box">
+              <div class="nombre-prefix">APE</div>
+              <input type="text" id="apellidoInput" placeholder="Ej: García López" autocomplete="off" />
+            </div>
+          </div>
+          <div class="nombre-field-wrap">
+            <div class="nombre-field-label">Nombres</div>
+            <div class="nombre-input-box">
+              <div class="nombre-prefix">NOM</div>
+              <input type="text" id="nombreInput" placeholder="Ej: Juan Carlos" autocomplete="off" />
+            </div>
+          </div>
+        </div>
+        <div class="nombre-search-row">
+          <div style="flex:1;min-width:0"><div class="hint-text">Puede ingresar solo apellido, solo nombre o ambos.</div></div>
+          <button class="btn-buscar-nombre" id="btnBuscarNombre"><span class="btn-icon">🔍</span> Buscar</button>
+        </div>
+      </div>
+
+      <!-- PANE SEGURO — conectado al PHP real -->
+      <div class="tab-pane" id="paneSeguro">
+        <div class="seg-sub-tabs">
+          <button class="seg-sub-tab sis-tab active" id="segTabSis"><span class="dot"></span> SIS</button>
+          <button class="seg-sub-tab esalud-tab" id="segTabEsalud"><span class="dot"></span> EsSalud</button>
+        </div>
+        <div class="seg-input-label">Número de DNI del Paciente / Apoderado</div>
+        <div class="seg-input-row">
+          <div class="seg-input-wrap">
+            <div class="seg-field sis-focus" id="segField">
+              <div class="seg-prefix sis-pref" id="segPrefix">SIS</div>
+              <input type="number" id="segDniInput" placeholder="00000000" autocomplete="off" maxlength="8" />
+            </div>
+          </div>
+          <button class="btn-seg-buscar sis-btn" id="btnSegBuscar">🔍 Verificar</button>
+        </div>
+        <div id="segResultado"></div>
+        <!-- Nota informativa actualizada -->
+        <div class="seg-nota">
+          <strong>🔗 Verificación en tiempo real:</strong> Para <strong>SIS</strong> se consulta
+          <code>consulta_sis.php</code> que conecta al portal oficial
+          <a href="https://app.sis.gob.pe" target="_blank" style="color:var(--sis)">app.sis.gob.pe</a>.
+          Para <strong>EsSalud</strong> puede verificar en
+          <a href="https://ww1.essalud.gob.pe/sisEssalud/loginEssalud.htm" target="_blank" style="color:var(--esalud)">portal EsSalud</a>
+          o en <a href="https://app1.susalud.gob.pe/registro/" target="_blank" style="color:#7c3aed">SUSALUD</a>
+          (verifica ambos seguros).
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading" id="loadingEl">
+    <div class="spinner-wrap"><div class="spinner"></div></div>
+    <div class="loading-info">
+      <div class="loading-title" id="loadingTitle">Consultando registro escolar…</div>
+      <div class="loading-sub">Accediendo a la base de datos institucional</div>
+      <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-box" id="errorEl">
+    <div class="error-inner">
+      <div class="error-icon-wrap">⚠️</div>
+      <div>
+        <div class="error-title" id="errorMsg">No se encontró ningún alumno.</div>
+        <div class="error-sub" id="errorSub">Verifique los datos ingresados e intente nuevamente.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTADOS LISTA -->
+  <div class="resultados-lista" id="resultadosEl">
+    <div class="resultados-header">
+      <div class="resultados-titulo">Resultados encontrados</div>
+      <div class="resultados-count" id="resultadosCount">0</div>
+    </div>
+    <div id="resultadosList"></div>
+  </div>
+
+  <!-- FICHA -->
+  <div class="ficha" id="fichaEl">
+    <div class="ficha-meta">
+      <div class="ficha-id-wrap">
+        <span class="ficha-id-label">N° de Registro</span>
+        <span class="badge-id" id="recordId">—</span>
+      </div>
+      <div class="ficha-ts" id="tsEl">Consultado ahora</div>
+    </div>
+    <div class="ficha-card">
+      <div class="ficha-top">
+        <div class="avatar">👤</div>
+        <div class="ficha-info">
+          <div class="ficha-eyebrow">Ficha de Estudiante Matriculado</div>
+          <div class="ficha-nombre" id="fichaNumbre">—</div>
+          <div class="ficha-tags">
+            <span class="ficha-tag grado" id="fichaGrado">—</span>
+            <span class="ficha-tag nivel" id="fichaNivel">—</span>
+          </div>
+        </div>
+      </div>
+      <div class="ficha-stripe"></div>
+      <div class="ficha-section">
+        <div class="section-label"><span class="section-bullet"></span>Datos del Estudiante</div>
+        <div class="fields-grid">
+          <div class="field-item full">
+            <div class="fl"><span class="fl-icon">👤</span> Apellidos y Nombres completos</div>
+            <div class="fv nombre-val" id="fNombre">—</div>
+          </div>
+          <div class="field-item">
+            <div class="fl"><span class="fl-icon">🪪</span> DNI del Estudiante</div>
+            <div class="fv dni-val" id="fDni">—</div>
+          </div>
+          <div class="field-item">
+            <div class="fl"><span class="fl-icon">📚</span> Grado y Sección</div>
+            <div class="fv" id="fGrado">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ficha-section">
+        <div class="section-label"><span class="section-bullet"></span>Datos del Padre / Apoderado</div>
+        <div class="fields-grid">
+          <div class="field-item">
+            <div class="fl"><span class="fl-icon">👨‍👧</span> Nombre del Apoderado</div>
+            <div class="fv nombre-val" id="fPadre">—</div>
+          </div>
+          <div class="field-item">
+            <div class="fl"><span class="fl-icon">🪪</span> DNI del Apoderado</div>
+            <div class="fv dni-val" id="fDniPadre">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ficha-section">
+        <div class="section-label"><span class="section-bullet"></span>Datos de Contacto y Estado</div>
+        <div class="fields-grid">
+          <div class="field-item full">
+            <div class="fl"><span class="fl-icon">📍</span> Dirección del Domicilio</div>
+            <div class="fv" id="fDireccion">—</div>
+          </div>
+          <div class="field-item">
+            <div class="fl"><span class="fl-icon">📞</span> Teléfono / Celular</div>
+            <div class="fv tel-val" id="fTelefono">—</div>
+          </div>
+          <div class="field-item">
+            <div class="fl"><span class="fl-icon">✅</span> Estado del Registro</div>
+            <div class="fv" id="fEstado">—</div>
+          </div>
+          <div class="field-item full">
+            <div class="fl"><span class="fl-icon">🏥</span> Seguro de Salud</div>
+            <div class="fv" id="fSeguro">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ficha-footer">
+        <div class="estado-ok"><div class="estado-dot"></div>Registro encontrado — Datos verificados</div>
+        <div class="footer-actions">
+          <button class="btn-volver" id="btnVolver" style="display:none">← Volver a resultados</button>
+          <button class="btn-nueva" id="btnNueva">↺ Nueva Búsqueda</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">🏫</div>
+      <div class="footer-brand-text">I.E. Victor Armando Pineda Tagle<br>
+        <span style="font-size:11px;font-family:'DM Sans',sans-serif;font-weight:400">Sistema de Gestión Escolar</span>
+      </div>
+    </div>
+    <div class="footer-flag"><div class="ff a"></div><div class="ff r"></div><div class="ff y"></div></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-text">© 2026 · I.E. Victor Armando Pineda Tagle · Lima, Perú · MINEDU</div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function() {
+  var API_URL = "https://script.google.com/macros/s/AKfycbykmI99Nb3blMKsj5nRp4IBSsK0a7s5ZEsyfKTEYCihF9LOr6Xh8y-C6eyTgy3LeTxV/exec";
+  var tabActual = 'dni';
+  var ultimosResultados = [];
+  var seguroActivo = 'sis';
+
+  /* ── TABS PRINCIPALES ── */
+  function cambiarTab(tab) {
+    tabActual = tab;
+    limpiarResultados();
+    ['tabDni','tabNombre','tabSeguro'].forEach(function(id){ document.getElementById(id).classList.remove('active'); });
+    ['paneDni','paneNombre','paneSeguro'].forEach(function(id){ document.getElementById(id).classList.remove('active'); });
+    var header = document.getElementById('panelHeader');
+    header.classList.remove('header-seguro');
+    if (tab === 'dni') {
+      document.getElementById('tabDni').classList.add('active');
+      document.getElementById('paneDni').classList.add('active');
+      document.getElementById('panelTitle').textContent = 'Búsqueda por Documento de Identidad';
+      document.getElementById('panelTag').textContent = 'DNI · 8 dígitos';
+      setTimeout(function(){ document.getElementById('dniInput').focus(); }, 100);
+    } else if (tab === 'nombre') {
+      document.getElementById('tabNombre').classList.add('active');
+      document.getElementById('paneNombre').classList.add('active');
+      document.getElementById('panelTitle').textContent = 'Búsqueda por Nombre y Apellido';
+      document.getElementById('panelTag').textContent = 'Nombre · Apellido';
+      setTimeout(function(){ document.getElementById('apellidoInput').focus(); }, 100);
+    } else {
+      document.getElementById('tabSeguro').classList.add('active');
+      document.getElementById('paneSeguro').classList.add('active');
+      document.getElementById('panelTitle').textContent = 'Verificación de Seguro de Salud';
+      document.getElementById('panelTag').textContent = 'SIS · EsSalud';
+      header.classList.add('header-seguro');
+      setTimeout(function(){ document.getElementById('segDniInput').focus(); }, 100);
+    }
+  }
+  document.getElementById('tabDni').addEventListener('click', function(){ cambiarTab('dni'); });
+  document.getElementById('tabNombre').addEventListener('click', function(){ cambiarTab('nombre'); });
+  document.getElementById('tabSeguro').addEventListener('click', function(){ cambiarTab('seguro'); });
+
+  /* ── SUB-TABS SEGURO ── */
+  function cambiarSeguro(tipo) {
+    seguroActivo = tipo;
+    document.getElementById('segTabSis').classList.toggle('active', tipo === 'sis');
+    document.getElementById('segTabEsalud').classList.toggle('active', tipo === 'esalud');
+    var field = document.getElementById('segField');
+    var prefix = document.getElementById('segPrefix');
+    var btn = document.getElementById('btnSegBuscar');
+    field.className = 'seg-field ' + (tipo === 'sis' ? 'sis-focus' : 'esalud-focus');
+    prefix.className = 'seg-prefix ' + (tipo === 'sis' ? 'sis-pref' : 'esalud-pref');
+    prefix.textContent = tipo === 'sis' ? 'SIS' : 'ESL';
+    btn.className = 'btn-seg-buscar ' + (tipo === 'sis' ? 'sis-btn' : 'esalud-btn');
+    document.getElementById('segResultado').innerHTML = '';
+  }
+  document.getElementById('segTabSis').addEventListener('click', function(){ cambiarSeguro('sis'); });
+  document.getElementById('segTabEsalud').addEventListener('click', function(){ cambiarSeguro('esalud'); });
+
+  /* ══════════════════════════════════════════════
+     VERIFICADOR SEGURO — CONECTADO AL PHP REAL
+  ══════════════════════════════════════════════ */
+  document.getElementById('btnSegBuscar').addEventListener('click', verificarSeguro);
+  document.getElementById('segDniInput').addEventListener('keydown', function(e){ if(e.key==='Enter') verificarSeguro(); });
+
+  async function verificarSeguro() {
+    var dni = document.getElementById('segDniInput').value.trim();
+    var res = document.getElementById('segResultado');
+    var btn = document.getElementById('btnSegBuscar');
+    res.innerHTML = '';
+
+    if (!dni || dni.length !== 8) {
+      res.innerHTML = segCard('seg-error','⚠ DNI Inválido','Ingresa un DNI de exactamente 8 dígitos.','');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="seg-spinner"></span> Consultando...';
+
+    try {
+      if (seguroActivo === 'sis') {
+        /* ── CONSULTA REAL AL PORTAL SIS VÍA PHP ── */
+        var r = await fetch('consulta_sis.php?dni=' + dni);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        var datos = await r.json();
+
+        btn.disabled = false;
+        btn.innerHTML = '🔍 Verificar';
+
+        if (!datos.ok) {
+          /* Error del servidor o portal SIS no disponible */
+          res.innerHTML =
+            '<div class="seg-result-card seg-warning">' +
+              '<div class="seg-badge">⚠ Servicio no disponible</div>' +
+              '<div class="seg-res-detail">' + (datos.error || 'No se pudo consultar el portal SIS.') + '</div>' +
+              '<div class="seg-portal-link">' +
+                '<span>Verificar manualmente en el portal oficial</span>' +
+                '<a class="sis-link" href="https://app.sis.gob.pe" target="_blank">Ir al portal SIS →</a>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        if (!datos.asegurado) {
+          /* DNI no figura en SIS */
+          res.innerHTML =
+            '<div class="seg-result-card seg-error">' +
+              '<div class="seg-badge">✕ No asegurado SIS</div>' +
+              '<div class="seg-res-detail">' + (datos.mensaje || 'El DNI ' + dni + ' no figura como asegurado activo en el SIS.') + '</div>' +
+              '<div class="seg-portal-link">' +
+                '<span>Confirmar en portal oficial</span>' +
+                '<a class="sis-link" href="https://app.sis.gob.pe" target="_blank">Consultar portal SIS →</a>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        /* ✅ Asegurado SIS encontrado */
+        res.innerHTML =
+          '<div class="seg-result-card success-sis">' +
+            '<div class="seg-badge">✓ Asegurado SIS</div>' +
+            '<div class="seg-res-name">' + (datos.nombre || 'Nombre no disponible') + '</div>' +
+            '<div class="seg-res-detail">' +
+              'DNI: <span>' + dni + '</span>' +
+              (datos.estado ? ' &nbsp;|&nbsp; Estado: <span>' + datos.estado + '</span>' : '') +
+              (datos.inicioCobertura ? '<br>Inicio cobertura: <span>' + datos.inicioCobertura + '</span>' : '') +
+              (datos.finCobertura ? ' &nbsp;|&nbsp; Vence: <span>' + datos.finCobertura + '</span>' : '') +
+              (datos.tipoRegimen ? '<br>Régimen: <span>' + datos.tipoRegimen + '</span>' : '') +
+              (datos.establecimiento ? '<br>IPRESS: <span>' + datos.establecimiento + '</span>' : '') +
+              (datos.ubigeo ? '<br>Ubigeo: <span>' + datos.ubigeo + '</span>' : '') +
+              (datos.nota ? '<br><em style="color:#854d0e;font-size:11px">⚠ ' + datos.nota + '</em>' : '') +
+            '</div>' +
+            '<div class="seg-portal-link">' +
+              '<span>✔ Verificado en tiempo real · Portal SIS</span>' +
+              '<a class="sis-link" href="https://app.sis.gob.pe" target="_blank">Ver portal oficial →</a>' +
+            '</div>' +
+          '</div>';
+
+      } else {
+        /* ── ESSALUD: redirigir al portal oficial ──
+           EsSalud requiere convenio institucional para API.
+           Mostramos el enlace directo al portal oficial.        */
+        btn.disabled = false;
+        btn.innerHTML = '🔍 Verificar';
+        res.innerHTML =
+          '<div class="seg-result-card success-esalud">' +
+            '<div class="seg-badge">🔗 Consultar EsSalud</div>' +
+            '<div class="seg-res-detail">' +
+              'Para verificar EsSalud ingrese el DNI <span>' + dni + '</span> directamente en el portal oficial.<br>' +
+              'También puede usar <strong>SUSALUD</strong> que verifica SIS y EsSalud en un solo lugar.' +
+            '</div>' +
+            '<div class="seg-portal-link">' +
+              '<span>Portales oficiales</span>' +
+              '<span style="display:flex;gap:12px;flex-wrap:wrap">' +
+                '<a class="esalud-link" href="https://ww1.essalud.gob.pe/sisEssalud/loginEssalud.htm" target="_blank">Portal EsSalud →</a>' +
+                '<a style="color:#7c3aed;font-weight:600;text-decoration:none" href="https://app1.susalud.gob.pe/registro/" target="_blank">SUSALUD (SIS+EsSalud) →</a>' +
+              '</span>' +
+            '</div>' +
+          '</div>';
+      }
+
+    } catch(e) {
+      btn.disabled = false;
+      btn.innerHTML = '🔍 Verificar';
+      res.innerHTML =
+        '<div class="seg-result-card seg-error">' +
+          '<div class="seg-badge">✕ Error de conexión</div>' +
+          '<div class="seg-res-detail">No se pudo conectar con el servidor. Verifique que <code>consulta_sis.php</code> esté subido a su hosting.</div>' +
+          '<div class="seg-portal-link">' +
+            '<span>Verificar manualmente</span>' +
+            '<a class="sis-link" href="https://app.sis.gob.pe" target="_blank">Portal SIS →</a>' +
+          '</div>' +
+        '</div>';
+    }
+  }
+
+  function segCard(tipo, badge, msg, link) {
+    return '<div class="seg-result-card ' + tipo + '">' +
+      '<div class="seg-badge">' + badge + '</div>' +
+      '<div class="seg-res-detail">' + msg + '</div>' +
+      (link ? '<div class="seg-portal-link"><span></span>' + link + '</div>' : '') +
+      '</div>';
+  }
+
+  /* ── BÚSQUEDA POR DNI ── */
+  function limpiarResultados() {
+    document.getElementById('fichaEl').style.display = 'none';
+    document.getElementById('errorEl').style.display = 'none';
+    document.getElementById('resultadosEl').style.display = 'none';
+    document.getElementById('resultadosList').innerHTML = '';
+    document.getElementById('btnVolver').style.display = 'none';
+    ultimosResultados = [];
+  }
+  function mostrarError(msg, sub) {
+    document.getElementById('loadingEl').style.display = 'none';
+    document.getElementById('errorMsg').textContent = msg;
+    document.getElementById('errorSub').textContent = sub || 'Verifique los datos e intente nuevamente.';
+    document.getElementById('errorEl').style.display = 'block';
+  }
+  async function buscarPorDni() {
+    var val = document.getElementById('dniInput').value.trim();
+    limpiarResultados();
+    if (!val || val.length < 7 || val.length > 8) { mostrarError('El DNI debe contener entre 7 y 8 dígitos numéricos.'); return; }
+    document.getElementById('loadingEl').style.display = 'flex';
+    document.getElementById('loadingTitle').textContent = 'Consultando registro escolar…';
+    try {
+      var r = await fetch(API_URL + '?dni=' + val, { redirect:'follow' });
+      var datos = await r.json();
+      document.getElementById('loadingEl').style.display = 'none';
+      if (datos.ok && datos.alumno) rellenarFicha(datos.alumno, false);
+      else mostrarError('No se encontró ningún alumno con el DNI ' + val + '.');
+    } catch(e) { mostrarError('Error de conexión. Verifique su internet e intente nuevamente.'); }
+  }
+
+  /* ── BÚSQUEDA POR NOMBRE ── */
+  async function buscarPorNombre() {
+    var apellido = document.getElementById('apellidoInput').value.trim();
+    var nombre   = document.getElementById('nombreInput').value.trim();
+    limpiarResultados();
+    if (!apellido && !nombre) { mostrarError('Ingrese al menos un apellido o nombre para buscar.'); return; }
+    document.getElementById('loadingEl').style.display = 'flex';
+    document.getElementById('loadingTitle').textContent = 'Buscando por nombre…';
+    var url = API_URL + '?busqApellido=' + encodeURIComponent(apellido) + '&busqNombre=' + encodeURIComponent(nombre);
+    try {
+      var r = await fetch(url, { redirect:'follow' });
+      var datos = await r.json();
+      document.getElementById('loadingEl').style.display = 'none';
+      if (datos.ok && datos.alumnos && datos.alumnos.length > 0) {
+        ultimosResultados = datos.alumnos;
+        if (datos.alumnos.length === 1) rellenarFicha(datos.alumnos[0], false);
+        else mostrarListaResultados(datos.alumnos);
+      } else if (datos.ok && datos.alumno) {
+        rellenarFicha(datos.alumno, false);
+      } else {
+        mostrarError('No se encontró ningún alumno con "' + [apellido,nombre].filter(Boolean).join(', ') + '".',
+          'Intente con otro nombre o use la búsqueda por DNI.');
+      }
+    } catch(e) { mostrarError('Error de conexión. Verifique su internet e intente nuevamente.'); }
+  }
+
+  /* ── LISTA RESULTADOS ── */
+  function mostrarListaResultados(alumnos) {
+    var count = alumnos.length;
+    document.getElementById('resultadosCount').textContent = count + (count===1?' resultado':' resultados');
+    var lista = document.getElementById('resultadosList');
+    lista.innerHTML = '';
+    alumnos.forEach(function(alumno){
+      var item = document.createElement('div');
+      item.className = 'resultado-item';
+      item.innerHTML =
+        '<div class="resultado-avatar">👤</div>'+
+        '<div class="resultado-info">'+
+          '<div class="resultado-nombre">'+(alumno.nombre||'—')+'</div>'+
+          '<div class="resultado-meta">'+
+            '<span>📚 '+(alumno.grado||'—')+'° · Secc. "'+(alumno.seccion||'—')+'"</span>'+
+            '<span>🏫 '+(alumno.nivel||'—')+'</span>'+
+          '</div>'+
+        '</div>'+
+        '<div class="resultado-dni">'+(alumno.dni||'—')+'</div>'+
+        '<div class="resultado-arrow">›</div>';
+      item.addEventListener('click', function(){
+        document.getElementById('resultadosEl').style.display = 'none';
+        rellenarFicha(alumno, count > 1);
+      });
+      lista.appendChild(item);
+    });
+    var el = document.getElementById('resultadosEl');
+    el.style.display = 'block';
+    setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); }, 60);
+  }
+
+  /* ── RELLENAR FICHA ── */
+  function generarId(seed){ return "REG-"+(1000+(seed*137+seed*seed*7)%8999); }
+  function fechaHora(){ return new Date().toLocaleString('es-PE',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+
+  function rellenarFicha(a, hayVolver) {
+    document.getElementById('recordId').textContent    = generarId(a.id);
+    document.getElementById('tsEl').textContent        = 'Consultado: ' + fechaHora();
+    document.getElementById('fichaNumbre').textContent = a.nombre;
+    document.getElementById('fichaGrado').textContent  = a.grado + '° Grado · Sección "' + a.seccion + '"';
+    document.getElementById('fichaNivel').textContent  = a.nivel;
+    document.getElementById('fNombre').textContent     = a.nombre;
+    document.getElementById('fDni').textContent        = a.dni;
+    document.getElementById('fGrado').textContent      = a.grado + '° Grado, Sección "' + a.seccion + '" — ' + a.nivel;
+    document.getElementById('fPadre').textContent      = a.padre;
+    document.getElementById('fDniPadre').textContent   = a.dniPadre;
+    document.getElementById('fDireccion').textContent  = a.direccion;
+    document.getElementById('fTelefono').textContent   = a.telefono;
+    document.getElementById('fEstado').innerHTML       = '<span style="color:#15803d;font-weight:600">✔ ' + a.estado + '</span>';
+    var seguro = (a.seguro || '').trim().toLowerCase();
+    var seguroHTML;
+    if (seguro.indexOf('sis') !== -1) seguroHTML = '<span class="seguro-badge sis">🟦 SIS — Seguro Integral de Salud</span>';
+    else if (seguro.indexOf('essalud') !== -1 || seguro.indexOf('es salud') !== -1) seguroHTML = '<span class="seguro-badge essalud">🟩 EsSalud</span>';
+    else if (seguro.indexOf('ninguno') !== -1 || seguro.indexOf('no') !== -1) seguroHTML = '<span class="seguro-badge ninguno">⬜ Sin seguro registrado</span>';
+    else seguroHTML = '<span class="seguro-badge pendiente">⚠️ Pendiente de registro</span>';
+    document.getElementById('fSeguro').innerHTML = seguroHTML;
+    document.getElementById('btnVolver').style.display = hayVolver ? 'flex' : 'none';
+    var fichaEl = document.getElementById('fichaEl');
+    fichaEl.style.display = 'block';
+    setTimeout(function(){ fichaEl.scrollIntoView({behavior:'smooth',block:'start'}); }, 60);
+  }
+
+  /* ── EVENTOS ── */
+  document.getElementById('btnBuscarDni').addEventListener('click', buscarPorDni);
+  document.getElementById('btnBuscarNombre').addEventListener('click', buscarPorNombre);
+  document.getElementById('btnNueva').addEventListener('click', function(){
+    document.getElementById('dniInput').value = '';
+    document.getElementById('apellidoInput').value = '';
+    document.getElementById('nombreInput').value = '';
+    limpiarResultados();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.getElementById('btnVolver').addEventListener('click', function(){
+    document.getElementById('fichaEl').style.display = 'none';
+    mostrarListaResultados(ultimosResultados);
+  });
+  document.getElementById('dniInput').addEventListener('keydown', function(e){ if(e.key==='Enter') buscarPorDni(); });
+  document.getElementById('apellidoInput').addEventListener('keydown', function(e){ if(e.key==='Enter') buscarPorNombre(); });
+  document.getElementById('nombreInput').addEventListener('keydown', function(e){ if(e.key==='Enter') buscarPorNombre(); });
+})();
+</script>
+
+<!-- GUARDIA DE SESIÓN -->
+<script>
+(function(){
+  if(!sessionStorage.getItem('ie_auth')){ window.location.replace('login.html'); return; }
+  var usuario = sessionStorage.getItem('ie_usuario') || 'usuario';
+  var sello = document.querySelector('.header-sello');
+  var badge = document.getElementById('userBadge');
+  if(sello) sello.style.display = 'none';
+  if(badge) badge.style.display = 'flex';
+  document.getElementById('userBadgeName').textContent = usuario
