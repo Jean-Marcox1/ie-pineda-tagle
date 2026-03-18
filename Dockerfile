@@ -1,10 +1,13 @@
 FROM php:8.2-apache
 
-# Habilitar mod_rewrite y extensiones necesarias
+# Habilitar mod_rewrite
 RUN a2enmod rewrite
+
+# Instalar extensiones
 RUN docker-php-ext-install mysqli
 RUN apt-get update && apt-get install -y libcurl4-openssl-dev && \
-    docker-php-ext-enable curl
+    docker-php-ext-configure curl && \
+    docker-php-ext-install curl
 
 # Configurar Apache para permitir .htaccess
 RUN echo '<Directory /var/www/html>\n\
